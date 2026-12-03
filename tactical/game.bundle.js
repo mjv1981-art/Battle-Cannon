@@ -1595,7 +1595,6 @@ function renderHud() {
     option.disabled = !ready;
   }
   const activeItem = WEAPONS[key];
-  text('[data-weapon-detail]',`${activeItem.name} · ${activeItem.help}`);
   $('[data-angle-controls]').hidden = !!(activeItem.target || activeItem.defense);
   $('[data-power-controls]').hidden = !!(activeItem.target || activeItem.defense);
   $('[data-target-controls]').hidden = !activeItem.target;

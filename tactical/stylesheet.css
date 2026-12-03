@@ -58,7 +58,7 @@
 .tactical .status small { display:block; color:var(--soft); font-size:.7rem; margin-top:2px; }
 .tactical .hud button { min-height:36px; }
 .tactical .battle-help { position:absolute; top:max(64px,calc(env(safe-area-inset-top) + 56px)); left:max(9px,env(safe-area-inset-left)); max-width:min(56vw, 410px); font-size:.78rem; color:#c7dae0; }
-.tactical .controls { position:absolute; inset:auto max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left)); display:flex; justify-content:space-between; align-items:end; gap:9px; }
+.tactical .controls { position:absolute; inset:auto max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left)); display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:end; gap:9px; }
 .tactical .drive, .tactical .aim-controls { display:flex; align-items:end; gap:5px; }
 .tactical .drive button { min-width:45px; touch-action:none; font-size:1.2rem; }
 .tactical .drive [data-drive-mode] { padding-inline:8px; font-size:.76rem; white-space:nowrap; }
@@ -69,17 +69,10 @@
 .tactical .fine { text-align:center; }
 .tactical .fine output { display:block; font-size:.72rem; font-weight:800; color:#dbe8e5; text-shadow:0 2px 3px #000; }
 .tactical .fine button { min-height:42px; min-width:34px; padding:.28rem .48rem; }
-.tactical .loadout {
-  position:absolute; bottom:66px; left:50%; transform:translateX(-50%);
-  width:max-content; max-width:100%; min-width:min(360px,100%); text-align:center;
-}
-.tactical .loadout-detail {
-  display:inline-block; max-width:100%; margin-bottom:4px; padding:3px 7px;
-  border-radius:5px; color:#e0edf0; background:#0c1b27ed; font-size:.76rem;
-}
 .tactical .weapon-row {
-  display:flex; align-items:center; gap:4px; width:max-content; max-width:100%;
-  padding:3px; margin-inline:auto; overflow-x:auto; touch-action:pan-x;
+  display:flex; align-items:center; gap:4px; justify-self:center;
+  width:max-content; min-width:0; max-width:100%;
+  padding:3px; overflow-x:auto; touch-action:pan-x;
   scrollbar-width:thin; border:1px solid var(--line); border-radius:7px; background:#0c1b27e8;
 }
 .tactical .weapon-row button {
