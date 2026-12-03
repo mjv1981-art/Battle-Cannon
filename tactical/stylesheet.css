@@ -1,0 +1,200 @@
+.tactical, .classic-view {
+  --ink:#e7f1ec; --soft:#a9bcbf; --screen:#0f1a22; --panel:#152735; --line:#627b8270;
+  --accent:#e9bc76; --blue:#82d8f6; --orange:#f9a575;
+  position:fixed; inset:0; color:var(--ink); background:#101b25; font:500 14px/1.45 system-ui, sans-serif;
+}
+.tactical[hidden], .classic-view[hidden], .tactical [hidden] { display:none !important; }
+.tactical button, .classic-view button {
+  color:inherit; font:inherit; border:1px solid var(--line); background:#172a38; border-radius:6px; padding:.52rem .8rem; min-height:42px; cursor:pointer;
+}
+.tactical button:hover:not(:disabled), .classic-view button:hover { border-color:var(--accent); }
+.tactical button:disabled { opacity:.47; cursor:default; }
+.tactical button:focus-visible, .tactical input:focus-visible, .tactical select:focus-visible, .classic-view button:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.tactical select {
+  font:inherit; background:#142635; color:var(--ink); border:1px solid var(--line);
+  border-radius:6px; min-height:42px; padding:.3rem .5rem; max-width:100%;
+}
+.tactical .primary { background:var(--accent); border-color:var(--accent); color:#1a221f; font-weight:850; }
+.tactical .quiet { background:#142533cc; }
+.tactical [data-screen] { position:absolute; inset:0; }
+.tactical .menu {
+  overflow:auto; background:linear-gradient(100deg,#0a141eed 4%,#0c1924ca 65%,#1628356e), url('./alpine-dusk.jpg') center / cover;
+  padding:max(23px,env(safe-area-inset-top)) max(27px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(27px,env(safe-area-inset-left));
+}
+.tactical .menu-body { max-width:1150px; margin:0 auto; }
+.tactical .topline, .tactical .menu-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.tactical .topline { border-bottom:1px solid #c8dad939; padding-bottom:16px; }
+.tactical .tools, .tactical .actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.tactical .eyebrow { color:var(--accent); font:750 .78rem/1.4 system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; margin:0; }
+.tactical h1 { font-size:clamp(38px,6.4vw,92px); line-height:.94; text-transform:uppercase; font-weight:950; letter-spacing:-.07em; margin:28px 0 10px; }
+.tactical h1 span { display:block; font-size:.55em; color:var(--accent); letter-spacing:-.043em; }
+.tactical .subtitle { color:var(--soft); margin:0 0 23px; font-size:1rem; }
+.tactical .setup-grid { display:grid; grid-template-columns:1.45fr 1fr; gap:16px; }
+.tactical .setup-section { border:1px solid #a0b4b047; background:#10212cdb; border-radius:8px; padding:14px; min-width:0; }
+.tactical h2 { margin:0; line-height:1.15; }
+.tactical .setup-section h2 { font-size:.9rem; letter-spacing:.09em; text-transform:uppercase; margin:0 0 9px; }
+.tactical .choice-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.tactical .choice-list[data-vehicles] { grid-template-columns:1fr; }
+.tactical .choice { min-width:0; text-align:left; font-weight:720; }
+.tactical .choice[aria-pressed="true"] { background:#c6d4d217; border-color:var(--accent); color:#ffdc9f; }
+.tactical .choice-info { margin:9px 0 0; color:var(--soft); min-height:2.5em; }
+.tactical .menu-footer { margin-top:13px; }
+.tactical .menu-footer .primary { padding-inline:1.5rem; }
+.tactical .feedback { margin:6px 0 0; color:var(--soft); }
+.tactical .arena { touch-action:none; user-select:none; }
+.tactical canvas { display:block; width:100%; height:100%; }
+.tactical canvas:focus-visible { outline:2px solid var(--blue); outline-offset:-2px; }
+.tactical .hud { position:absolute; inset:max(7px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) auto max(9px,env(safe-area-inset-left)); display:grid; grid-template-columns:minmax(108px,1fr) minmax(102px,1.2fr) minmax(108px,1fr) auto; align-items:start; gap:7px; pointer-events:none; }
+.tactical .hud > * { pointer-events:auto; }
+.tactical .health, .tactical .status, .tactical .battle-help { background:#0e2030e8; border:1px solid #a8c5cc54; border-radius:6px; padding:5px 8px; }
+.tactical .health { color:var(--blue); }
+.tactical .health.enemy { color:var(--orange); }
+.tactical .health > div { display:flex; justify-content:space-between; gap:8px; font-size:.77rem; font-weight:750; letter-spacing:.025em; }
+.tactical .health meter { display:block; width:100%; height:10px; appearance:none; }
+.tactical meter::-webkit-meter-bar { background:#23394b; border:0; border-radius:2px; }
+.tactical meter::-webkit-meter-optimum-value { background:currentColor; border-radius:2px; }
+.tactical meter::-moz-meter-bar { background:currentColor; }
+.tactical .status { text-align:center; line-height:1.2; color:#eaf4ef; font-weight:750; white-space:nowrap; }
+.tactical .status small { display:block; color:var(--soft); font-size:.7rem; margin-top:2px; }
+.tactical .hud button { min-height:36px; }
+.tactical .battle-help { position:absolute; top:max(64px,calc(env(safe-area-inset-top) + 56px)); left:max(9px,env(safe-area-inset-left)); max-width:min(56vw, 410px); font-size:.78rem; color:#c7dae0; }
+.tactical .controls { position:absolute; inset:auto max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left)); display:flex; justify-content:space-between; align-items:end; gap:9px; }
+.tactical .drive, .tactical .aim-controls { display:flex; align-items:end; gap:5px; }
+.tactical .drive button { min-width:45px; touch-action:none; font-size:1.2rem; }
+.tactical .drive [data-drive-mode] { padding-inline:8px; font-size:.76rem; white-space:nowrap; }
+.tactical .drive [data-drive-mode][aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+.tactical [data-drive-mode] kbd { padding:1px 4px; border-radius:3px; background:#0a1924; color:var(--blue); }
+.tactical .drive-meter { display:block; margin-bottom:4px; color:#d9eee9; font-size:.8rem; font-weight:800; text-shadow:0 1px 3px #000; }
+.tactical .drive-meter input { width:65px; accent-color:var(--blue); }
+.tactical .fine { text-align:center; }
+.tactical .fine output { display:block; font-size:.72rem; font-weight:800; color:#dbe8e5; text-shadow:0 2px 3px #000; }
+.tactical .fine button { min-height:42px; min-width:34px; padding:.28rem .48rem; }
+.tactical .loadout {
+  position:absolute; bottom:66px; left:50%; transform:translateX(-50%);
+  width:max-content; max-width:100%; min-width:min(360px,100%); text-align:center;
+}
+.tactical .loadout-detail {
+  display:inline-block; max-width:100%; margin-bottom:4px; padding:3px 7px;
+  border-radius:5px; color:#e0edf0; background:#0c1b27ed; font-size:.76rem;
+}
+.tactical .weapon-row {
+  display:flex; align-items:center; gap:4px; width:max-content; max-width:100%;
+  padding:3px; margin-inline:auto; overflow-x:auto; touch-action:pan-x;
+  scrollbar-width:thin; border:1px solid var(--line); border-radius:7px; background:#0c1b27e8;
+}
+.tactical .weapon-row button {
+  position:relative; flex:0 0 47px; height:44px; min-height:44px;
+  padding:2px 6px 5px 3px; border-radius:4px;
+}
+.tactical .weapon-row button[aria-pressed="true"] { border-color:var(--accent); background:#3a3830; }
+.tactical .weapon-row button:focus-visible { outline-offset:-3px; }
+.tactical .weapon-row img { display:block; width:34px; height:34px; object-fit:contain; }
+.tactical .weapon-row strong {
+  position:absolute; bottom:1px; right:2px; padding-inline:3px; border-radius:3px;
+  color:#d3f2fb; background:#091723; font:750 .67rem/1.25 system-ui,sans-serif;
+}
+.tactical .fire-key {
+  display:flex; align-items:center; gap:7px; min-height:42px; padding:0 8px;
+  font-weight:750; background:#122530; border:1px solid var(--line); border-radius:6px;
+}
+.tactical .fire-key[data-ready="false"] { opacity:.52; }
+.tactical .fire-key kbd { padding:2px 5px; border-radius:4px; background:var(--accent); color:#14212a; }
+.tactical .controls .fire { min-width:78px; text-transform:uppercase; }
+.tactical .shade {
+  position:absolute; inset:0; z-index:8; display:grid; place-items:center; background:#0a141bd9; padding:14px; overflow:auto;
+}
+.tactical .dialogue { background:#122530; border:1px solid #77939b99; border-radius:9px; padding:20px; width:min(100%,440px); margin:auto; }
+.tactical .dialogue p { color:var(--soft); margin:8px 0 15px; }
+.tactical .dialogue label { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0; color:#d1e0e0; }
+.tactical input[type="range"], .tactical input[type="checkbox"] { accent-color:var(--accent); }
+.tactical .dialogue .actions { margin-top:14px; }
+.tactical .result-shade { background:#08141b57; place-items:end center; }
+.tactical .result-shade .dialogue { margin:0 auto; }
+.classic-view iframe { position:absolute; inset:0; height:100%; width:100%; border:0; background:black; }
+.classic-view button { position:absolute; top:max(8px,env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:1; white-space:nowrap; min-height:36px; }
+@media (max-height:570px) and (orientation:landscape) {
+  .tactical .menu { padding-block:12px; }
+  .tactical .topline { padding-bottom:8px; }
+  .tactical h1 { font-size:clamp(28px,5.5vw,55px); margin:12px 0 5px; }
+  .tactical .subtitle { margin-bottom:9px; font-size:.83rem; }
+  .tactical .setup-section { padding:8px 10px; }
+  .tactical .choice { min-height:33px; padding:.22rem .48rem; }
+  .tactical .setup-section h2 { margin-bottom:5px; }
+  .tactical .choice-info { min-height:0; font-size:.77rem; margin-top:6px; }
+  .tactical .menu-footer { margin-top:7px; }
+  .tactical .dialogue { padding:12px; }
+}
+@media (max-width:610px) {
+  .tactical .menu { padding-inline:13px; }
+  .tactical .setup-grid { gap:7px; }
+  .tactical .topline button { padding-inline:.48rem; }
+  .tactical .hud { gap:4px; }
+  .tactical .controls { gap:4px; }
+  .tactical .fine button { min-width:30px; padding-inline:.3rem; }
+  .tactical .controls .fire { min-width:59px; padding-inline:.35rem; }
+}
+@media (orientation:portrait) {
+  .tactical .setup-grid { grid-template-columns:1fr; }
+}
+
+.tactical .menu {background:linear-gradient(90deg,#091622e8 0%,#0b1827b0 35%,#10192014 78%),url('./art/hangar.webp') center 44% / cover;}
+.tactical .setup-grid {max-width:830px}
+.tactical .choice-list[data-missions] .choice {
+  min-height:71px; display:flex; flex-direction:column; justify-content:end;
+  color:#f7fbf9; text-shadow:0 1px 3px #000;
+  background-image:linear-gradient(0deg,#071521f5,#0a162363 71%,#0b16282c), var(--mission-preview);
+  background-position:center; background-size:cover;
+}
+.tactical .choice-list[data-missions] .choice[aria-pressed="true"] { color:#ffdc9f; box-shadow:inset 0 0 0 1px #ffcf8580; }
+.tactical .choice-list[data-missions] small { color:#e0e9e8; font-size:.68rem; font-weight:650; }
+.tactical [data-choice="map:ridge"] { --mission-preview:url('./art/backgrounds/ridge.webp'); }
+.tactical [data-choice="map:supply"] { --mission-preview:url('./art/backgrounds/supply.webp'); }
+.tactical [data-choice="map:rain"] { --mission-preview:url('./art/backgrounds/rain.webp'); }
+.tactical [data-choice="map:signal"] {
+  --mission-preview:linear-gradient(120deg,#793f604d,#793f6018),url('./art/backgrounds/supply.webp');
+}
+.tactical [data-choice="map:moon"] { --mission-preview:url('./art/backgrounds/moon.webp'); }
+@media (max-height:570px) and (orientation:landscape) {
+  .tactical .choice-list[data-missions] .choice { min-height:47px; }
+}
+.tactical .choice-list[data-vehicles] .choice {
+  position:relative;
+  min-height:40px;
+  padding-right:122px;
+}
+/* Compose the cannon portraits from the same hull and barrel atlas used in battle. */
+.tactical .choice-list[data-vehicles] .choice::before,
+.tactical .choice-list[data-vehicles] .choice::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  background-image:url('./art/vehicles/blue.webp');
+  background-repeat:no-repeat;
+}
+.tactical .choice-list[data-vehicles] .choice::before {
+  width:86px; height:39px; right:29px; top:calc(50% - 19.5px);
+  background-size:160px 120px;
+}
+.tactical .choice-list[data-vehicles] .choice::after {
+  width:48px; height:16px;
+  background-size:128px 96px;
+  background-position-x:-78.2px;
+  transform-origin:4px center;
+  transform:rotate(-5deg);
+}
+.tactical [data-choice="vehicle:tank"]::after {
+  height:10px; right:13px; top:calc(50% - 12.75px);
+}
+.tactical [data-choice="vehicle:siege"]::before { background-position-y:-80px; }
+.tactical [data-choice="vehicle:siege"]::after {
+  right:7px; top:calc(50% - 21px); background-position-y:-64px;
+}
+.tactical [data-choice="vehicle:rockets"]::before {
+  height:24px; top:calc(50% - 3px); background-position-y:-40px;
+}
+.tactical [data-choice="vehicle:rockets"]::after {
+  height:24px; right:63px; top:calc(50% - 21px); background-position-y:-32px;
+  transform-origin:19px 22px;
+}
+
+

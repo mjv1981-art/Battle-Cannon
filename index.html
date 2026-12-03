@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Battle Cannons">
-  <title>RETRO WAVE · SPH CANNON DUEL (V2)</title>
+  <meta name="apple-mobile-web-app-title" content="Battle Cannon: Tactical Wars">
+  <title>02. Battle Cannon: Tactical Wars</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Battle Cannons">
-<meta property="og:description" content="Aim over the terrain and trade artillery shots against the computer.">
+<meta property="og:title" content="Battle Cannon: Tactical Wars">
+<meta property="og:description" content="A wide battlefield, destructible terrain, and two ways to play.">
 <meta property="og:url" content="https://mjv1981-art.github.io/Battle-Cannon/">
 <meta property="og:image" content="https://mjv1981-art.github.io/App-Portal/assets/covers/battle-cannons.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -370,6 +370,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="./tactical/stylesheet.css">
 </head>
 <body>
   <div id="splash-screen" role="button" aria-label="Retro Waves splash. Tap to start." tabindex="0">
@@ -378,91 +379,128 @@
       <div class="loader-text" id="loading-text">LOADING...</div>
       <div class="tape-bars" aria-hidden="true"></div>
       <div class="click-hint">&gt; TAP / CLICK TO START TAPE &lt;</div>
+      <noscript><p style="color:#fff; text-align:center">Battle Cannon needs JavaScript. Check the browser’s site permissions and reopen the game.</p></noscript>
     </div>
   </div>
 
-  <div id="game-container" hidden>
-
-    <button id="display-toggle" type="button" aria-label="Full screen" aria-pressed="false" title="Full screen" hidden>⛶</button>
-
-    <div id="rotate-lock" aria-live="polite" aria-label="Rotate device to landscape">
-      <div class="rotate-inner">
-        <div class="rotate-phone" aria-hidden="true">
-          <svg class="rotate-arrow" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <path d="M145 45c-11-11-27-18-45-18-33 0-60 27-60 60 0 33 27 60 60 60 24 0 44-14 54-35" fill="none" stroke="#ffe94a" stroke-width="10" stroke-linecap="round"/>
-            <path d="M132 28l28 3-3 28" fill="none" stroke="#ffe94a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+  <main class="tactical" id="tactical" hidden>
+    <section class="menu" data-screen="menu">
+      <div class="menu-body">
+        <div class="topline">
+          <p class="eyebrow">Earth &amp; Selene Campaign</p>
+          <div class="tools">
+            <button type="button" data-action="fullscreen">Fullscreen</button>
+            <button type="button" data-action="settings">Settings</button>
+            <button type="button" data-action="classic">Flashback</button>
+          </div>
         </div>
-        <div class="rotate-title">ROTATE DEVICE<br>TO LANDSCAPE</div>
-        <div class="rotate-sub">Turn your device sideways to play.</div>
+        <h1>02. Battle Cannon<span>Tactical Wars</span></h1>
+        <p class="subtitle">Find your angle. Change the battlefield.</p>
+        <div class="setup-grid">
+          <section class="setup-section">
+            <h2>Choose mission</h2>
+            <div class="choice-list" data-missions></div>
+            <p class="choice-info" data-mission-info></p>
+          </section>
+          <section class="setup-section">
+            <h2>Choose vehicle</h2>
+            <div class="choice-list" data-vehicles></div>
+            <p class="choice-info" data-vehicle-info></p>
+          </section>
+        </div>
+        <div class="menu-footer">
+          <button class="primary" type="button" data-action="start">Start battle</button>
+          <p class="feedback" data-feedback role="status"></p>
+        </div>
       </div>
-    </div>
-    <div id="hud">
-      <div class="hudBox">
+    </section>
+    <section class="arena" data-screen="arena" hidden aria-label="Battlefield">
+      <canvas tabindex="0" aria-label="Side view of both vehicles and the terrain"></canvas>
+      <div class="hud">
+        <div class="health"><div><span>YOU</span><span data-your-hp></span></div><meter data-your-meter aria-label="Your health"></meter></div>
+        <div class="status"><span data-turn role="status"></span><small data-weather></small></div>
+        <div class="health enemy"><div><span>CPU</span><span data-cpu-hp></span></div><meter data-cpu-meter aria-label="Opponent health"></meter></div>
+        <button class="quiet" type="button" data-action="pause">Pause</button>
+      </div>
+      <div class="battle-help" data-battle-help aria-live="polite"></div>
+      <div class="controls">
+        <div class="loadout">
+          <div class="loadout-detail" data-weapon-detail></div>
+          <div class="weapon-row" id="weapon-row" role="group" aria-label="Weapons and defenses"></div>
+        </div>
         <div>
-          <div class="hudLabel">YOU</div>
-          <div class="barWrap"><div id="hpYou" class="bar" style="width:100%"></div></div>
+          <label class="drive-meter">Move <meter data-move-meter aria-label="Remaining movement" style="width:58px"></meter></label>
+          <div class="drive">
+            <button type="button" data-drive="-1" aria-label="Drive left">◀</button>
+            <button type="button" data-drive="1" aria-label="Drive right">▶</button>
+            <button type="button" data-drive-mode aria-pressed="false" aria-keyshortcuts="M" hidden>
+              <kbd>M</kbd> <span data-drive-mode-label>Drive mode</span>
+            </button>
+          </div>
         </div>
-        <div>
-          <div class="hudLabel">PC</div>
-          <div class="barWrap"><div id="hpPc" class="bar" style="width:100%"></div></div>
+        <div class="aim-controls">
+          <div class="fine" data-angle-controls>
+            <output data-angle></output>
+            <button type="button" data-adjust="angle:-1" aria-label="Lower angle">−</button>
+            <button type="button" data-adjust="angle:1" aria-label="Raise angle">+</button>
+          </div>
+          <div class="fine" data-power-controls>
+            <output data-power></output>
+            <button type="button" data-adjust="power:-1" aria-label="Lower power">−</button>
+            <button type="button" data-adjust="power:1" aria-label="Raise power">+</button>
+          </div>
+          <div class="fine" data-target-controls hidden>
+            <output>Target</output>
+            <button type="button" data-adjust="target:-1" aria-label="Aim strike farther left">−</button>
+            <button type="button" data-adjust="target:1" aria-label="Aim strike farther right">+</button>
+          </div>
+          <span class="fire-key" data-fire-key><kbd>Space</kbd><span data-fire-label>Fire</span></span>
+          <button class="primary fire" type="button" data-action="fire" hidden>Fire</button>
         </div>
       </div>
-
-      <div class="hudBox">
-        <span class="hudStat"><span class="hudLabel">ANGLE</span><span class="hudVal mono" id="hudAngle">45°</span></span>
-        <span class="hudStat"><span class="hudLabel">POWER</span><span class="hudVal mono" id="hudPower">85</span></span>
-        <span class="hudStat"><span class="hudLabel">WIND</span><span class="hudVal mono" id="hudWind">+0.0</span></span>
-        <span class="hudStat"><span class="hudLabel">WEAPON</span><span class="hudVal mono" id="hudWeapon">CLASSIC</span></span>
-        <span class="hudStat"><span class="hudLabel">MODE</span><span class="hudVal mono" id="hudMode">CLASSIC</span></span>
-        <span class="hudStat"><span class="hudLabel">TURN</span><span class="hudVal mono" id="hudTurn">YOU</span></span>
-      </div>
-    </div>
-    <canvas id="c"></canvas>
-
-    <div id="mobile">
-      <div class="mPad">
-        <button class="mBtn" data-act="angleUp" type="button">▲ ANGLE</button>
-        <button class="mBtn" data-act="angleDn" type="button">▼ ANGLE</button>
-      </div>
-      <div class="mPad">
-        <button class="mBtn" data-act="powerUp" type="button">⚡ POWER +</button>
-        <button class="mBtn" data-act="powerDn" type="button">⚡ POWER -</button>
-      </div>
-      <div class="mPad">
-        <button class="mBtn" data-act="weapon" type="button">☰ WEAPON</button>
-        <button class="mBtn neon" data-act="fire" type="button">🔥 FIRE</button>
-      </div>
-    </div>
-
-    <div class="overlay" id="gameover">
-      <div class="card">
-        <h2 id="goTitle">Game Over</h2>
-        <p id="goSub"></p>
-        <button id="btnRestart" type="button">PLAY AGAIN</button>
-      </div>
-    </div>
-
-    <div class="overlay" id="modeMenu" style="display:none;">
-      <div class="card">
-        <h2 id="modeTitle">Choose difficulty</h2>
-        <p>Select combat complexity</p>
-        <div class="mode-options">
-          <button data-mode="classic" type="button">CLASSIC · 100 HP · NORMAL BLAST · WIND x1.0</button>
-          <button data-mode="hardcore" type="button">HARDCORE · 150 HP · SMALLER BLAST · WIND x1.4</button>
-          <button data-mode="nightmare" type="button">NIGHTMARE · 200 HP · TIGHT BLAST · WIND x1.8</button>
+    </section>
+    <section class="shade" data-overlay="pause" role="dialog" aria-labelledby="pause-title" hidden>
+      <div class="dialogue">
+        <h2 id="pause-title">Battle paused</h2>
+        <p data-pause-message>Return to your current turn when ready.</p>
+        <div class="actions">
+          <button class="primary" type="button" data-action="resume">Resume</button>
+          <button type="button" data-action="fullscreen">Fullscreen</button>
+          <button type="button" data-action="settings">Settings</button>
+          <button type="button" data-action="menu">Main menu</button>
         </div>
-        <p class="keyboard-hint">Q / weapon button = switch CLASSIC ↔ TRIPLE SHELLS</p>
       </div>
-    </div>
-    <dialog id="display-help" class="card" aria-labelledby="display-help-title">
-      <h2 id="display-help-title">Full screen</h2>
-      <p id="display-help-text"></p>
-      <form method="dialog"><button type="submit">OK</button></form>
-    </dialog>
-  </div>
+    </section>
+    <section class="shade" data-overlay="settings" role="dialog" aria-labelledby="settings-title" hidden>
+      <div class="dialogue">
+        <h2 id="settings-title">Settings</h2>
+        <label>Music <input type="range" min="0" max="100" data-setting="music"></label>
+        <label>Effects <input type="range" min="0" max="100" data-setting="effects"></label>
+        <label>Mute <input type="checkbox" data-setting="mute"></label>
+        <label>Reduce shake and flashes <input type="checkbox" data-setting="reduced"></label>
+        <div class="actions"><button class="primary" type="button" data-action="close-settings">Done</button></div>
+      </div>
+    </section>
+    <section class="shade result-shade" data-overlay="result" role="dialog" aria-labelledby="result-title" hidden>
+      <div class="dialogue">
+        <h2 id="result-title" data-result-title></h2>
+        <p data-result-detail></p>
+        <div class="actions">
+          <button class="primary" type="button" data-action="start">Rematch</button>
+          <button type="button" data-action="menu">Main menu</button>
+        </div>
+      </div>
+    </section>
+    <section class="shade" data-overlay="rotate" aria-live="polite" hidden>
+      <div class="dialogue"><h2>Rotate to landscape</h2><p>Your battle will resume when you turn your device sideways.</p></div>
+    </section>
+  </main>
+  <section id="classic-view" class="classic-view" hidden aria-label="Flashback">
+    <button type="button" id="back-from-classic">Return to Tactical Wars</button>
+    <iframe id="classic-frame" title="Original Battle Cannon" allow="fullscreen; autoplay" allowfullscreen></iframe>
+  </section>
+  <script src="./flashback/sfx.js"></script>
+  <script src="./tactical/game.bundle.js"></script>
 
-  <script src="./sfx.js"></script>
-  <script src="./game.js?v=mobile-landscape-1"></script>
 </body>
 </html>
